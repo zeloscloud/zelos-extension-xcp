@@ -87,12 +87,16 @@ def test_can_fields_match_zelos_can():
     theirs = _branches(json.loads(shipped))
     ecus = SCHEMA["properties"]["ecus"]["items"]
     ours = _branches(ecus["dependencies"]["interface"]["oneOf"])
-    picker = {"action": "XCP/list_interfaces"}  # ours: the CAN extension may not be installed
+    # Ours: the CAN extension may not be installed.
+    pickers = ({"action": "XCP/list_interfaces"}, {"action": "XCP/list_rp1210_adapters"})
     for label in (k for k, v in INTERFACES.items() if v in CAN_INTERFACES):
         # The fields XCP offers; zelos-can's CAN-node fields (e.g. J1939 claim) are not XCP's.
         for field in ours[label].keys() & theirs[label].keys():
-            mine, spec = dict(ours[label][field]), theirs[label][field]
-            if mine.get("ui:options") == picker:
+            mine, spec = dict(ours[label][field]), dict(theirs[label][field])
+            # Ours: XCP's auto-configure does not discover Vector devices.
+            if "description" in spec:
+                spec["description"] = spec["description"].split(" Auto-configure")[0]
+            if mine.get("ui:options") in pickers:
                 mine["ui:options"] = spec["ui:options"]
             assert mine == spec, f"{label}.{field} drifted"
 
