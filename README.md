@@ -5,7 +5,7 @@ A Zelos extension for XCP (ASAM MCD-1 XCP) measurement. Reads ECU internals by t
 ## Features
 
 - **ECUs in parallel**: One entry per XCP slave, each with its own A2L file and interface
-- **XCP on CAN**: Classic CAN and CAN FD through the CAN extension's adapters (SocketCAN, PCAN, Kvaser, Vector, slcan, any python-can interface)
+- **XCP on CAN**: Classic CAN and CAN FD through the CAN extension's adapters (SocketCAN, PCAN, Kvaser, Vector, RP1210, slcan, gs_usb, GVRET, any python-can interface)
 - **XCP on Ethernet**: UDP or TCP
 - **DAQ and polling**: ECU events push samples (DAQ); `poll` groups read on a fixed rate
 - **A2L names and units**: Signals are selected by their A2L names and traced as physical values with their units and value tables
@@ -41,7 +41,7 @@ All configuration is managed through the Zelos App settings interface.
 
 | Setting | Description |
 |---|---|
-| **Interface** | How the ECU is reached, no default. CAN: SocketCAN, SocketCAN over SSH, PCAN, Kvaser, Vector, slcan (serial), Other (python-can); each opens a python-can interface (`zelos-socketcan`, `zelos-ssh-socketcan`, `pcan`, ...). Ethernet: XCP on UDP, XCP on TCP. Demo. |
+| **Interface** | How the ECU is reached, no default. CAN: SocketCAN, SocketCAN over SSH, PCAN, Kvaser, Vector, RP1210, slcan (serial), gs_usb (USB), GVRET, Other (python-can); each opens a python-can interface (`zelos-socketcan`, `zelos-ssh-socketcan`, `pcan`, ...). Ethernet: XCP on UDP, XCP on TCP. Demo. |
 | **A2L File** | The ECU's A2L database, from the same firmware build as the ECU. Required except for Demo |
 
 ### Per-ECU Settings

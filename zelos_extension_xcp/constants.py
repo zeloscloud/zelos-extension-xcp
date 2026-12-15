@@ -23,7 +23,10 @@ class Interface(StrEnum):
     PCAN = "pcan"
     KVASER = "kvaser"
     VECTOR = "vector"
+    RP1210 = "zelos-rp1210"
     SLCAN = "slcan"
+    GS_USB = "gs_usb"
+    GVRET = "zelos-gvret"
     OTHER = "other"
     UDP = "udp"
     TCP = "tcp"
@@ -39,7 +42,10 @@ CAN_INTERFACES = frozenset(
         Interface.PCAN,
         Interface.KVASER,
         Interface.VECTOR,
+        Interface.RP1210,
         Interface.SLCAN,
+        Interface.GS_USB,
+        Interface.GVRET,
         Interface.OTHER,
     }
 )
@@ -53,7 +59,10 @@ INTERFACES = {
     "PCAN": Interface.PCAN,
     "Kvaser": Interface.KVASER,
     "Vector": Interface.VECTOR,
+    "RP1210": Interface.RP1210,
     "slcan (serial)": Interface.SLCAN,
+    "gs_usb (USB)": Interface.GS_USB,
+    "GVRET": Interface.GVRET,
     "Other (python-can)": Interface.OTHER,
     "XCP on UDP": Interface.UDP,
     "XCP on TCP": Interface.TCP,
