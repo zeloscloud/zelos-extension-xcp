@@ -340,6 +340,21 @@ def list_rp1210_adapters() -> dict[str, Any]:
     return {"status": "success", "choices": rp1210.adapter_choices()}
 
 
+@action(
+    "List J2534 Devices",
+    "Every installed J2534 pass-thru driver that supports CAN, as choices for an ECU's Device "
+    "field: its registry name, beside its vendor and description. Empty off Windows.",
+    standalone=True,
+    read_only=True,
+    hidden=True,
+)
+def list_j2534_devices() -> dict[str, Any]:
+    """The app's `action-choices` contract. Reads the registry: loads no driver."""
+    from zelos_can import j2534  # deferred: only this picker needs it
+
+    return {"status": "success", "choices": j2534.adapter_choices()}
+
+
 #: Most names `list_a2l_measurements` offers; the field takes any name typed by hand.
 MAX_CHOICES = 500
 

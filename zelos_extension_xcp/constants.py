@@ -27,6 +27,12 @@ class Interface(StrEnum):
     SLCAN = "slcan"
     GS_USB = "gs_usb"
     GVRET = "zelos-gvret"
+    NEOVI = "neovi"
+    IXXAT = "ixxat"
+    ETAS = "etas"
+    NIXNET = "nixnet"
+    SYSTEC = "systec"
+    J2534 = "zelos-j2534"
     OTHER = "other"
     UDP = "udp"
     TCP = "tcp"
@@ -46,6 +52,12 @@ CAN_INTERFACES = frozenset(
         Interface.SLCAN,
         Interface.GS_USB,
         Interface.GVRET,
+        Interface.NEOVI,
+        Interface.IXXAT,
+        Interface.ETAS,
+        Interface.NIXNET,
+        Interface.SYSTEC,
+        Interface.J2534,
         Interface.OTHER,
     }
 )
@@ -63,6 +75,12 @@ INTERFACES = {
     "slcan (serial)": Interface.SLCAN,
     "gs_usb (USB)": Interface.GS_USB,
     "GVRET": Interface.GVRET,
+    "Intrepid (neoVI, ValueCAN)": Interface.NEOVI,
+    "IXXAT": Interface.IXXAT,
+    "ETAS": Interface.ETAS,
+    "NI-XNET": Interface.NIXNET,
+    "SYS TEC": Interface.SYSTEC,
+    "J2534": Interface.J2534,
     "Other (python-can)": Interface.OTHER,
     "XCP on UDP": Interface.UDP,
     "XCP on TCP": Interface.TCP,

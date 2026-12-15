@@ -23,6 +23,7 @@ def test_every_action_has_its_flags():
         "auto_config": (True, True),
         "list_interfaces": (True, True),
         "list_rp1210_adapters": (True, True),
+        "list_j2534_devices": (True, True),
         "list_a2l_measurements": (True, True),
         "list_a2l_events": (True, True),
     }

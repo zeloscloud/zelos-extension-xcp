@@ -104,7 +104,11 @@ def test_can_fields_match_zelos_can():
     ecus = SCHEMA["properties"]["ecus"]["items"]
     ours = _branches(ecus["dependencies"]["interface"]["oneOf"])
     # Ours: the CAN extension may not be installed.
-    pickers = ({"action": "XCP/list_interfaces"}, {"action": "XCP/list_rp1210_adapters"})
+    pickers = (
+        {"action": "XCP/list_interfaces"},
+        {"action": "XCP/list_rp1210_adapters"},
+        {"action": "XCP/list_j2534_devices"},
+    )
     for label in (k for k, v in INTERFACES.items() if v in CAN_INTERFACES):
         # The fields XCP offers; zelos-can's CAN-node fields (e.g. J1939 claim) are not XCP's.
         for field in ours[label].keys() & theirs[label].keys():
