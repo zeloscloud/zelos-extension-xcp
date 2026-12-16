@@ -13,7 +13,7 @@ from typing import Any
 import can
 from zelos_can.bus import BUS_DEFAULTS, open_python_can_bus, prepare_bus_config
 
-from zelos_extension_xcp.constants import CLASSIC_CAN_INTERFACES, INTERFACES
+from zelos_extension_xcp.constants import CLASSIC_CAN_INTERFACES, INTERFACES, Interface
 
 #: Bit 31 of a CAN id in pyxcp marks a 29-bit extended id. The A2L catalog
 #: carries it as the `<key>_extended` sibling.
@@ -155,7 +155,7 @@ def _json_fd(link: dict[str, Any]) -> bool:
         return False  # reported when the bus opens
 
 
-def fd(link: dict[str, Any], catalog: dict[str, Any] | None) -> bool:
+def fd(link: dict[str, Any], catalog: dict[str, Any] | None, interface: Interface) -> bool:
     """CAN FD in use. An A2L CAN section and the CAN-FD Mode setting must agree."""
     section = a2l_can(catalog, link)
     configured = bool(link.get("fd_mode")) or _json_fd(link)
@@ -166,9 +166,10 @@ def fd(link: dict[str, Any], catalog: dict[str, Any] | None) -> bool:
     if described and not configured:
         rate = section["can_fd"].get("data_bitrate")
         stated = f", data bitrate {rate} bit/s" if rate else ""
-        if INTERFACES.get(link.get("interface")) in CLASSIC_CAN_INTERFACES:
+        if interface in CLASSIC_CAN_INTERFACES:
+            label = next(k for k, v in INTERFACES.items() if v == interface)
             raise ValueError(
-                f"the A2L describes CAN FD{stated}, and {link['interface']} opens classic CAN "
+                f"the A2L describes CAN FD{stated}, and {label} opens classic CAN "
                 "only: reach the ECU through an interface with a CAN-FD Mode setting"
             )
         raise ValueError(

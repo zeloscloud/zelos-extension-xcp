@@ -203,7 +203,7 @@ def _fill(ecu: dict[str, Any], catalog: dict[str, Any], cap: float) -> tuple[lis
     rates = None
     if can:
         section = can_link.a2l_can(catalog, link) or {}
-        fd = can_link.fd(link, catalog)
+        fd = can_link.fd(link, catalog, conn.interface)
         extended = bool(can_link.ids(link, catalog)[1] & can_link.EXTENDED)
         rates = can_link.bitrates(link, catalog)
         room = (section.get("max_dto") or (64 if fd else 8)) - 1
