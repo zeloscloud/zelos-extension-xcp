@@ -13,6 +13,8 @@ from typing import Any
 import can
 from zelos_can.bus import BUS_DEFAULTS, open_python_can_bus, prepare_bus_config
 
+from zelos_extension_xcp.constants import CLASSIC_CAN_INTERFACES, INTERFACES
+
 #: Bit 31 of a CAN id in pyxcp marks a 29-bit extended id. The A2L catalog
 #: carries it as the `<key>_extended` sibling.
 EXTENDED = 0x8000_0000
@@ -164,6 +166,11 @@ def fd(link: dict[str, Any], catalog: dict[str, Any] | None) -> bool:
     if described and not configured:
         rate = section["can_fd"].get("data_bitrate")
         stated = f", data bitrate {rate} bit/s" if rate else ""
+        if INTERFACES.get(link.get("interface")) in CLASSIC_CAN_INTERFACES:
+            raise ValueError(
+                f"the A2L describes CAN FD{stated}, and {link['interface']} opens classic CAN "
+                "only: reach the ECU through an interface with a CAN-FD Mode setting"
+            )
         raise ValueError(
             f"the A2L describes CAN FD{stated}: "
             + (f"set {switch}" if switch else "turn on CAN-FD Mode")

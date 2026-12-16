@@ -63,6 +63,19 @@ CAN_INTERFACES = frozenset(
 )
 
 
+#: CAN interfaces with no CAN-FD Mode setting: they open classic CAN only.
+CLASSIC_CAN_INTERFACES = frozenset(
+    {
+        Interface.RP1210,
+        Interface.SLCAN,
+        Interface.GS_USB,
+        Interface.GVRET,
+        Interface.SYSTEC,
+        Interface.J2534,
+    }
+)
+
+
 #: An ECU's `interface` as configured (the label the form shows) -> how it is
 #: reached: a python-can interface for XCP on CAN.
 INTERFACES = {
