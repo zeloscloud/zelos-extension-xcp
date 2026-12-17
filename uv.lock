@@ -1028,7 +1028,7 @@ python-can = [
 
 [[package]]
 name = "zelos-extension-xcp"
-version = "0.3.0"
+version = "0.4.0"
 source = { editable = "." }
 dependencies = [
     { name = "pyxcp" },
