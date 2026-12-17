@@ -12,6 +12,7 @@ from zelos_extension_xcp.can_link import (
     ids,
     max_dlc_required,
 )
+from zelos_extension_xcp.constants import Interface
 from zelos_extension_xcp.demo.a2l import render
 
 A2L = {
@@ -66,16 +67,20 @@ def test_a2l_ids_carry_their_flags_apart():
 
 
 def test_fd_must_agree_with_the_a2l():
-    assert fd({}, A2L) is False
+    assert fd({}, A2L, Interface.PCAN) is False
     with pytest.raises(ValueError, match="classic CAN"):
-        fd({"fd_mode": True}, A2L)
+        fd({"fd_mode": True}, A2L, Interface.PCAN)
     a2l_fd = {"transports": [{**A2L["transports"][0], "can_fd": {"data_bitrate": 2_000_000}}]}
     with pytest.raises(ValueError, match="CAN FD, data bitrate 2000000 bit/s: turn on CAN-FD Mode"):
-        fd({}, a2l_fd)
+        fd({}, a2l_fd, Interface.PCAN)
     # Configured by JSON: no CAN-FD Mode setting, the bus kwargs say it.
     with pytest.raises(ValueError, match=r'set "fd": true in its Advanced Configuration'):
-        fd({"config_json": '{"interface": "virtual"}'}, a2l_fd)
-    assert fd({"config_json": '{"interface": "virtual", "fd": true}'}, a2l_fd) is True
+        fd({"config_json": '{"interface": "virtual"}'}, a2l_fd, Interface.OTHER)
+    assert (
+        fd({"config_json": '{"interface": "virtual", "fd": true}'}, a2l_fd, Interface.OTHER) is True
+    )
+    with pytest.raises(ValueError, match="SYS TEC opens classic CAN only"):
+        fd({"config_json": None}, a2l_fd, Interface.SYSTEC)  # the link never carries the label
     # The bus's data bitrate wins over the A2L's.
     assert bitrates({"fd_mode": True, "data_bitrate": 4_000_000}, a2l_fd) == (500_000, 4_000_000)
 

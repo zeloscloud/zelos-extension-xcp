@@ -487,7 +487,7 @@ class XcpConnection:
             section = self._a2l_transport(catalog)
             if self.transport == DemoTransport.CAN:
                 self._can_ids = can_link.ids(self.link, catalog)
-                self._can_fd = can_link.fd(self.link, catalog)
+                self._can_fd = can_link.fd(self.link, catalog, self.interface)
                 self._max_dlc = can_link.max_dlc_required(self.link, catalog)
         except ValueError as e:
             self._refuse(str(e))

@@ -203,7 +203,7 @@ def _fill(ecu: dict[str, Any], catalog: dict[str, Any], cap: float) -> tuple[lis
     rates = None
     if can:
         section = can_link.a2l_can(catalog, link) or {}
-        fd = can_link.fd(link, catalog)
+        fd = can_link.fd(link, catalog, conn.interface)
         extended = bool(can_link.ids(link, catalog)[1] & can_link.EXTENDED)
         rates = can_link.bitrates(link, catalog)
         room = (section.get("max_dto") or (64 if fd else 8)) - 1
@@ -338,6 +338,21 @@ def list_rp1210_adapters() -> dict[str, Any]:
     from zelos_can import rp1210  # deferred: only this picker needs it
 
     return {"status": "success", "choices": rp1210.adapter_choices()}
+
+
+@action(
+    "List J2534 Devices",
+    "Every installed J2534 pass-thru driver that supports CAN, as choices for an ECU's Device "
+    "field: its registry name, beside its vendor and description. Empty off Windows.",
+    standalone=True,
+    read_only=True,
+    hidden=True,
+)
+def list_j2534_devices() -> dict[str, Any]:
+    """The app's `action-choices` contract. Reads the registry: loads no driver."""
+    from zelos_can import j2534  # deferred: only this picker needs it
+
+    return {"status": "success", "choices": j2534.adapter_choices()}
 
 
 #: Most names `list_a2l_measurements` offers; the field takes any name typed by hand.
